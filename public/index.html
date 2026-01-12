@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Summarizer</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <h1>Text Summarizer</h1>
+            <p class="subtitle">Aplikasi ini menggunakan model <strong>Llama-3.3-70b-versatile</strong> (via Groq).</p>
+        </header>
+
+        <div class="input-group">
+            <label for="inputText">Masukkan teks di sini:</label>
+            <textarea id="inputText" placeholder="Paste artikel atau teks panjang Anda di sini..."></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Atau unggah file (.pdf)</label>
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-content">
+                    <div class="icon-cloud">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19c0-1.7-1.3-3-3-3h-1.1c-.2-3.3-2.6-6-5.4-6-2.5 0-4.6 2-5.3 4.8C1.2 15.6 2 18 4.5 18h8"></path><polyline points="12 12 12 21 15 21"></polyline><path d="M12 12v9"></path><path d="M16 16l-4-4-4 4"></path></svg>
+                    </div>
+                    <div class="text-wrapper">
+                        <span class="main-text">Drag and drop file here</span>
+                        <span class="sub-text">Limit 200MB per file • PDF</span>
+                    </div>
+                </div>
+                <button class="btn-browse" id="btnBrowse">Browse files</button>
+                <input type="file" id="fileInput" accept="application/pdf" hidden>
+            </div>
+        </div>
+
+        <div class="options-row">
+            <div class="option-group">
+                <label>Pilih panjang ringkasan:</label>
+                <div class="select-wrapper">
+                    <select id="lengthOption">
+                        <option value="short">Pendek</option>
+                        <option value="medium">Sedang</option>
+                        <option value="long">Panjang</option>
+                    </select>
+                </div>
+            </div>
+            <div class="option-group">
+                <label>Format Output:</label>
+                <div class="select-wrapper">
+                    <select id="formatOption">
+                        <option value="terstruktur">Terstruktur</option>
+                        <option value="formal">Formal</option>
+                        <option value="bullet">Bullet Points</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button id="btnSubmit" class="btn-submit">Ringkas Teks</button>
+
+        <div id="resultArea" class="result-box hidden">
+            <div class="result-header">
+                <h3>Hasil Ringkasan</h3>
+                <button id="copyBtn" class="copy-btn">Salin</button>
+            </div>
+            <div id="outputText" class="output-content"></div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
